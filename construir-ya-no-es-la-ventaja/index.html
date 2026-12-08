@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construir ya no es la ventaja · Pablo Balarín</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reveal.css">
+<style>
+:root{--paper:#F4EFE6;--paper2:#EBE4D8;--ink:#15161B;--ink2:#2A2B33;--mute:#6E6B64;--line:#D8D0C2;--acc:#FF4D1F;--acc2:#FFB199;}
+.reveal{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);}
+.reveal .slides{text-align:left;}
+.reveal .slides>section{height:720px;width:1280px;padding:0;box-sizing:border-box;}
+.reveal .slides>section.paper{background:var(--paper);}
+.reveal .slides>section.dark{background:var(--ink);color:var(--paper);}
+.reveal .slides>section.orange{background:var(--acc);color:var(--ink);}
+.sl{position:absolute;inset:0;padding:70px 84px 90px;display:flex;flex-direction:column;justify-content:center;}
+.reveal h1,.reveal h2,.reveal h3{font-family:'Inter Tight',sans-serif;text-transform:none;letter-spacing:-.02em;margin:0;color:inherit;font-weight:800;}
+.reveal h1{font-size:92px;line-height:.98;}
+.reveal h2{font-size:52px;line-height:1.05;max-width:1080px;}
+.reveal h3{font-size:24px;line-height:1.2;font-weight:700;}
+.reveal p{margin:0;}
+.sf{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.01em;}
+.acc{color:var(--acc);}
+.kick{font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:18px;display:flex;align-items:center;gap:12px;}
+.kick::before{content:"";width:28px;height:2px;background:var(--acc);}
+.dark .kick{color:#A9A59C;}
+.lead{font-size:24px;line-height:1.4;color:var(--ink2);max-width:900px;}
+.dark .lead{color:#CFC9BE;}
+.mt{margin-top:30px;}
+.next{position:absolute;right:84px;bottom:48px;font-size:16px;font-weight:600;color:var(--mute);display:flex;gap:10px;align-items:center;}
+.next::before{content:"→";color:var(--acc);font-size:20px;font-weight:800;}
+.dark .next{color:#A9A59C;}
+.foot{position:absolute;left:84px;bottom:48px;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.04em;display:flex;gap:18px;}
+.foot span.on{color:var(--acc);}
+.dark .foot{color:#77736B;}
+.orange .foot{color:rgba(21,22,27,.55);} .orange .foot span.on{color:#fff;}
+.cover .lead.mt{margin-top:22px;}
+.reveal .slide-number{background:transparent;color:var(--mute);font-family:'Inter Tight';font-size:13px;right:40px;bottom:auto;top:32px;}
+.reveal .controls{color:var(--acc);}
+.reveal .progress{color:var(--acc);height:4px;}
+/* components */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 26px;}
+.box .n{font-family:'Instrument Serif';font-style:italic;font-size:44px;color:var(--acc);line-height:1;margin-bottom:10px;}
+.box p{font-size:18px;line-height:1.42;color:var(--ink2);margin-top:8px;}
+.dark .box{background:var(--ink2);border-color:#3A3B44;} .dark .box p{color:#CFC9BE;}
+.key{margin-top:28px;font-size:22px;font-weight:700;padding:16px 24px;border-left:5px solid var(--acc);background:#fff;border-radius:0 14px 14px 0;max-width:1040px;}
+.dark .key{background:var(--ink2);}
+.hands{display:flex;flex-direction:column;gap:18px;margin-top:34px;}
+.hand{display:flex;align-items:center;gap:22px;font-size:34px;font-weight:700;}
+.hand b{width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.hand.o b{background:var(--acc);}
+.vs{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;margin-top:34px;}
+.vs .side{border-radius:20px;padding:30px 32px;}
+.vs .then{background:var(--paper2);} .vs .now{background:var(--ink);color:var(--paper);}
+.vs .big{font-size:88px;font-weight:800;letter-spacing:-.04em;line-height:1;}
+.vs .now .big{color:var(--acc);}
+.vs .side p{font-size:19px;line-height:1.4;margin-top:12px;}
+.vs .arrow{text-align:center;font-size:44px;color:var(--acc);font-weight:800;}
+.crowd{display:grid;grid-template-columns:1.4fr .7fr;gap:40px;align-items:center;margin-top:30px;}
+.crowd .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
+.crowd .grid span{height:54px;border-radius:10px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--mute);}
+.crowd .grid span.h{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.crowd .you{width:230px;height:230px;border-radius:50%;background:var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:22px;line-height:1.2;margin:auto;box-shadow:0 0 0 18px rgba(255,77,31,.15),0 0 0 36px rgba(255,77,31,.07);}
+.crowd .you small{font-weight:500;font-size:15px;margin-top:6px;}
+.thesis{font-size:78px;line-height:1.02;font-weight:800;letter-spacing:-.035em;max-width:1100px;}
+.quote{font-family:'Instrument Serif';font-style:italic;font-size:30px;line-height:1.25;}
+.qs{display:flex;flex-direction:column;gap:12px;}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px;}
+.q .quote{font-size:25px;}
+.q small{display:block;font-size:15px;color:var(--mute);margin-top:4px;font-weight:600;}
+.obj{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;}
+.obj .o{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;}
+.obj .o .quote{font-size:25px;}
+.obj .o p{font-size:16px;color:var(--mute);margin-top:6px;font-weight:600;}
+.obj .o p b{color:var(--acc);}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;position:relative;}
+.tl::before{content:"";position:absolute;left:0;right:0;top:22px;height:3px;background:var(--line);}
+.tl div{position:relative;padding-right:20px;}
+.tl div i{display:block;width:46px;height:46px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;position:relative;}
+.tl div.o i{background:var(--acc);border-color:var(--acc);color:#fff;}
+.tl h3{margin-top:14px;font-size:21px;} .tl p{font-size:16px;color:var(--ink2);line-height:1.4;margin-top:6px;}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px;}
+.split .c{border-radius:20px;padding:26px 30px;}
+.split .ia{background:var(--ink);color:var(--paper);}
+.split .hu{background:var(--acc);color:var(--ink);}
+.split h3{font-size:26px;margin-bottom:14px;}
+.split ul{list-style:none;margin:0;padding:0;}
+.split li{font-size:19px;line-height:1.4;padding:9px 0;border-top:1px solid rgba(255,255,255,.14);}
+.split .hu li{border-color:rgba(0,0,0,.14);}
+.split li:first-child{border-top:0;}
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:30px;max-width:1080px;}
+.step{display:grid;grid-template-columns:80px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 24px;}
+.step .n{font-family:'Instrument Serif';font-style:italic;font-size:56px;line-height:1;color:var(--acc);text-align:center;}
+.step h3{font-size:25px;} .step p{font-size:18px;color:var(--ink2);margin-top:4px;line-height:1.4;}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px;}
+.photos figure{margin:0;border-radius:18px;overflow:hidden;position:relative;height:300px;}
+.photos img{width:100%;height:100%;object-fit:cover;display:block;}
+.photos figcaption{position:absolute;left:14px;bottom:14px;background:var(--ink);color:var(--paper);font-weight:700;font-size:15px;padding:6px 12px;border-radius:8px;}
+/* cover & who */
+.cover{display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:center;}
+.cover img{width:380px;height:470px;object-fit:cover;object-position:center 30%;border-radius:200px 200px 24px 24px;display:block;margin-left:auto;}
+.me{display:flex;align-items:center;gap:16px;margin-top:40px;}
+.me img{width:60px;height:60px;border-radius:50%;object-fit:cover;}
+.me b{font-size:21px;display:block;} .me span{font-size:15px;color:#A9A59C;}
+.who{display:grid;grid-template-columns:.95fr 1.05fr;gap:44px;align-items:center;}
+.collage{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:150px;gap:10px;}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;}
+.collage img.w2{grid-column:span 2;}
+.stats{display:flex;gap:30px;margin-top:28px;}
+.stats div{border-top:3px solid var(--acc);padding-top:10px;}
+.stats b{font-size:44px;font-weight:800;letter-spacing:-.03em;display:block;line-height:1;}
+.stats span{font-size:15px;color:var(--mute);font-weight:600;}
+.debate{display:flex;flex-direction:column;gap:12px;margin-top:28px;}
+.debate div{display:flex;gap:16px;align-items:baseline;font-size:22px;line-height:1.35;color:#E6E0D6;border-top:1px solid #33343C;padding-top:12px;}
+.debate div b{color:var(--acc);font-size:15px;letter-spacing:.1em;min-width:34px;}
+.qr{display:flex;gap:16px;}
+.qr div{background:var(--paper);border-radius:16px;padding:12px;text-align:center;color:var(--ink);font-size:13px;font-weight:700;}
+.qr img{width:120px;height:120px;display:block;margin-bottom:6px;}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- 1 Portada -->
+<section class="dark" data-part="">
+<div class="sl"><div class="cover">
+  <div>
+    <div class="kick">Universidad del Pacífico · La Nave · 5 dic</div>
+    <h1>Construir ya no<br>es <span class="sf acc">la ventaja.</span></h1>
+    <p class="lead mt" style="font-size:27px">En la era de la IA, gana el que sabe vender.</p>
+    <div class="me"><img src="img/10-headshot.jpg" alt=""><div><b>Pablo Balarín</b><span>Partner Manager en yavendió!</span></div></div>
+  </div>
+  <img src="img/12-charla.jpg" alt="Pablo Balarín en un escenario">
+</div></div>
+<aside class="notes">Arranca sin presentarte. Lee el título y deja una pausa. "Hoy vengo a defender una idea que a muchos aquí no les va a gustar."</aside>
+</section>
+
+<!-- 2 Manos -->
+<section class="paper" data-part="0">
+<div class="sl">
+  <div class="kick">Antes de empezar</div>
+  <h2>Dos preguntas. <span class="sf acc">Levanten la mano.</span></h2>
+  <div class="hands">
+    <div class="hand"><b>1</b>¿Quién tiene una idea de negocio?</div>
+    <div class="hand o"><b>2</b>¿Quién ya le cobró a alguien por ella?</div>
+  </div>
+  <div class="key">La distancia entre esas dos manos es de lo que vengo a hablar.</div>
+  <div class="next">Primero, quién soy yo para hablar de esto</div>
+</div>
+<aside class="notes">Haz las dos preguntas de verdad y espera las manos. Comenta lo que ves: "Muchas manos en la primera… muchas menos en la segunda." Esa diferencia es el tema de hoy.</aside>
+</section>
+
+<!-- 3 Quién soy -->
+<section class="paper" data-part="0">
+<div class="sl"><div class="who">
+  <div>
+    <div class="kick">Quién soy</div>
+    <h2 style="font-size:46px">Mi trabajo es sentarme con el cliente <span class="sf acc">hasta que dice que sí, o que no.</span></h2>
+    <p class="lead" style="margin-top:16px;font-size:20px">Partner Manager en yavendió!, una IA que vende por WhatsApp e Instagram.</p>
+    <div class="stats"><div><b>2,000+</b><span>reuniones de venta</span></div><div><b>380+</b><span>cuentas</span></div><div><b>3M+</b><span>visualizaciones</span></div></div>
+  </div>
+  <div class="collage">
+    <img class="w2" src="img/13-ecommerce-day.jpg" alt="" style="object-position:center 45%">
+    <img src="img/15-encuentro-emprendedor.jpg" alt="" style="object-position:88% 40%">
+    <img src="img/14-charla-publico.jpg" alt="" style="object-position:center 40%">
+    <img class="w2" src="img/03-escenario-grupo.jpg" alt="" style="object-position:center 40%">
+    <img src="img/06-graduacion.jpg" alt="" style="object-position:center 25%">
+    <img class="w2" src="img/12-charla.jpg" alt="" style="object-position:center 30%">
+  </div>
+</div>
+<div class="next">Y en esas reuniones vi cambiar algo muy grande</div>
+</div>
+<aside class="notes">Máximo 1 minuto. No es tu CV: es tu derecho a opinar. "Todo lo que les voy a decir sale de esas reuniones, no de un libro."</aside>
+</section>
+
+<!-- 4 Antes vs hoy -->
+<section class="paper" data-part="1">
+<div class="sl">
+  <div class="kick">El cambio</div>
+  <h2>Hace pocos años, lo difícil era construir. <span class="sf acc">Hoy ya no.</span></h2>
+  <div class="vs">
+    <div class="side then"><div class="big">Meses</div><p>Necesitabas un equipo técnico, capital y paciencia para ver la primera versión. Si lograbas construir, <b>ya tenías ventaja</b>.</p></div>
+    <div class="arrow">→</div>
+    <div class="side now"><div class="big">Días</div><p>Con IA, una persona arma una web, una app o un chatbot en un fin de semana. Construir <b>está al alcance de cualquiera</b>.</p></div>
+  </div>
+  <div class="next">Suena a buena noticia. Pero tiene una consecuencia</div>
+</div>
+<aside class="notes">Pregunta al público: "¿Quién aquí ya armó algo con IA?" Ejemplo tuyo: lo rápido que hoy se monta un asistente de ventas comparado con antes.</aside>
+</section>
+
+<!-- 5 Consecuencia -->
+<section class="paper" data-part="1">
+<div class="sl">
+  <div class="kick">El cambio</div>
+  <h2>Si todos pueden construir, <span class="sf acc">todos pelean por lo mismo.</span></h2>
+  <div class="crowd">
+    <div class="grid">
+      <span>App</span><span>Web</span><span>Chatbot</span><span>Curso</span><span>App</span><span>Tienda</span>
+      <span>SaaS</span><span>App</span><span class="h">Tu idea</span><span>Agencia</span><span>Web</span><span>Chatbot</span>
+      <span>Tienda</span><span>Curso</span><span>SaaS</span><span>App</span><span>Chatbot</span><span>Web</span>
+      <span>Agencia</span><span>Web</span><span>App</span><span>Tienda</span><span>SaaS</span><span>Curso</span>
+    </div>
+    <div class="you">Un cliente<small>con poco tiempo<br>y poca confianza</small></div>
+  </div>
+  <div class="key">Lo escaso ya no es el producto. Es la atención y la confianza de quien compra.</div>
+  <div class="next">Y eso me lleva a la idea de hoy</div>
+</div>
+<aside class="notes">El producto se volvió abundante. Cuando algo es abundante, deja de ser ventaja. Lo que no se puede copiar con un prompt es la relación con el cliente.</aside>
+</section>
+
+<!-- 6 Tesis -->
+<section class="orange" data-part="1">
+<div class="sl">
+  <div class="kick" style="color:var(--ink)">La idea de hoy</div>
+  <div class="thesis">El mejor producto no gana.<br>Gana el que se gana <span class="sf">la confianza del cliente</span> primero.</div>
+  <div class="next" style="color:var(--ink)">Esto no es teoría. Lo aprendí en 3 lecciones</div>
+</div>
+<aside class="notes">Léela lento. Pausa. "Pueden estar en desacuerdo. De hecho, ojalá lo estén, porque después lo conversamos."</aside>
+</section>
+
+<!-- 7 Lección 1 -->
+<section class="paper" data-part="2">
+<div class="sl">
+  <div class="kick">Lo que aprendí vendiendo · 1 de 3</div>
+  <h2>Nadie compra tecnología. <span class="sf acc">Compran un problema resuelto.</span></h2>
+  <div class="cols2 mt" style="align-items:center">
+    <div>
+      <p class="lead" style="font-size:21px">Vendemos inteligencia artificial. Y en las demos, casi nadie preguntaba cómo funciona la IA. Preguntaban esto:</p>
+    </div>
+    <div class="qs">
+      <div class="q"><div class="quote">"¿Me va a responder a los clientes de noche?"</div></div>
+      <div class="q"><div class="quote">"¿Va a vender mientras yo duermo?"</div></div>
+      <div class="q"><div class="quote">"¿Cuánto tiempo me va a ahorrar?"</div></div>
+    </div>
+  </div>
+  <div class="key">Habla en el idioma del dolor del cliente, no en el de tu producto.</div>
+  <div class="next">Y cuando te dicen que no, tampoco es por el producto</div>
+</div>
+<aside class="notes">[PABLO: cuenta una demo real donde el cliente compró por un dolor concreto, no por la tecnología.] Para founders técnicos: el pitch que más les gusta dar (cómo funciona) es el que menos vende.</aside>
+</section>
+
+<!-- 8 Lección 2 -->
+<section class="paper" data-part="2">
+<div class="sl">
+  <div class="kick">Lo que aprendí vendiendo · 2 de 3</div>
+  <h2>El "no" casi nunca es <span class="sf acc">por el producto.</span></h2>
+  <div class="obj">
+    <div class="o"><div class="quote">"No confío en que un bot hable con mis clientes."</div><p>En el fondo: <b>miedo</b></p></div>
+    <div class="o"><div class="quote">"¿Puedo probar gratis primero?"</div><p>En el fondo: <b>falta de confianza</b></p></div>
+    <div class="o"><div class="quote">"Lo tengo que consultar con mi socio."</div><p>En el fondo: <b>no estaba quien decide</b></p></div>
+    <div class="o"><div class="quote">"Mi venta es más compleja."</div><p>En el fondo: <b>no era mi cliente</b></p></div>
+  </div>
+  <div class="key">Ninguno de estos "no" se arregla agregando funciones. Se arregla con confianza y con el cliente correcto.</div>
+  <div class="next">Y aun cuando dicen que sí, la venta recién empieza</div>
+</div>
+<aside class="notes">Son las objeciones que más escuché. Pregunta al público: "¿Cuál de estas creen que es la más difícil de responder?"</aside>
+</section>
+
+<!-- 9 Lección 3 -->
+<section class="paper" data-part="2">
+<div class="sl">
+  <div class="kick">Lo que aprendí vendiendo · 3 de 3</div>
+  <h2>La venta no termina en la reunión. <span class="sf acc">Ahí empieza.</span></h2>
+  <div class="tl">
+    <div><i>1</i><h3>Agenda</h3><p>Mucha gente agendaba y no llegaba. Les mandábamos un link frío.</p></div>
+    <div><i>2</i><h3>Lo arreglamos</h3><p>Un mensaje con nombre, contexto y una pregunta. Llegó más gente.</p></div>
+    <div><i>3</i><h3>Demo sin cierre</h3><p>El que no compraba ese día no estaba perdido: necesitaba más contacto.</p></div>
+    <div class="o"><i>14</i><h3>14 días</h3><p>De seguimiento por correo, WhatsApp y llamada. Ahí cerraban muchos.</p></div>
+  </div>
+  <div class="key">La mayoría deja de insistir muy pronto. Quien hace bien el seguimiento se queda con esas ventas.</div>
+  <div class="next">¿Y dónde entra la IA en todo esto?</div>
+</div>
+<aside class="notes">[PABLO: un caso de alguien que cerró en el día 7 o 14 después de una demo fría.]</aside>
+</section>
+
+<!-- 10 IA -->
+<section class="dark" data-part="2">
+<div class="sl">
+  <div class="kick">¿Y la IA?</div>
+  <h2>La IA escala lo que ya sabes hacer. <span class="sf acc">También tus errores.</span></h2>
+  <div class="split">
+    <div class="c ia"><h3>Lo que le dejamos a la IA</h3><ul>
+      <li>Redactar mensajes y propuestas</li>
+      <li>Puntuar cada reunión de venta</li>
+      <li>Armar mi agenda de prioridades a las 7:30 am</li>
+      <li>Responder a los clientes 24/7</li></ul></div>
+    <div class="c hu"><h3>Lo que sigue siendo humano</h3><ul>
+      <li>El WhatsApp de seguimiento lo manda una persona</li>
+      <li>Escuchar lo que el cliente no dice</li>
+      <li>Ganarse la confianza</li>
+      <li>Decidir a quién no venderle</li></ul></div>
+  </div>
+  <div class="key">Si no sabes vender, la IA solo te hace fallar más rápido.</div>
+  <div class="next">Entonces, ¿qué haría yo en su lugar?</div>
+</div>
+<aside class="notes">La IA no reemplaza al que vende bien: reemplaza al que no sabe hacerlo. Es la herramienta, no el criterio.</aside>
+</section>
+
+<!-- 11 Para ustedes -->
+<section class="paper" data-part="3">
+<div class="sl">
+  <div class="kick">Para ustedes</div>
+  <h2>Si empezara de cero mañana, <span class="sf acc">haría tres cosas.</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>Hablar con 10 personas que tengan el problema</h3><p>Antes de construir nada. Si no las encuentras, ya aprendiste algo.</p></div></div>
+    <div class="step"><div class="n">2</div><div><h3>Cobrar antes de terminar</h3><p>Un pago dice más que cien "qué buena idea".</p></div></div>
+    <div class="step"><div class="n">3</div><div><h3>Salir a buscar 20 "no" esta semana</h3><p>Cada "no" te dice qué cambiar. El que no escucha "no", no está vendiendo.</p></div></div>
+  </div>
+  <div class="next">Y para aguantar esos "no" hace falta algo más</div>
+</div>
+<aside class="notes">Conecta con la pregunta de las manos: esto es lo que acorta la distancia entre tener una idea y cobrar por ella.</aside>
+</section>
+
+<!-- 12 La persona -->
+<section class="paper" data-part="3">
+<div class="sl">
+  <div class="kick">La persona</div>
+  <h2>Vender es un deporte de resistencia. <span class="sf acc">Se entrena.</span></h2>
+  <div class="photos">
+    <figure><img src="img/04-surf-1.jpg" alt=""><figcaption>Caerse y volver a pararse</figcaption></figure>
+    <figure><img src="img/09-paracaidas.jpg" alt="" style="object-position:center 45%"><figcaption>Hacer lo que da miedo</figcaption></figure>
+    <figure><img src="img/07-montana.jpg" alt="" style="object-position:center 60%"><figcaption>Seguir cuando cuesta</figcaption></figure>
+  </div>
+  <div class="next">Y ahora, la pregunta que les dejo</div>
+</div>
+<aside class="notes">[PABLO: qué te enseñó el surf, el paracaídas y la montaña sobre aguantar el "no". Disciplina, resiliencia y no depender de la motivación de afuera.]</aside>
+</section>
+
+<!-- 13 Cierre / puente al conversatorio -->
+<section class="dark" data-part="4">
+<div class="sl" style="display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:center">
+  <div>
+    <div class="kick">Para conversar</div>
+    <h2 style="font-size:48px">Si construir es casi gratis, <span class="sf acc">¿qué te hace difícil de copiar?</span></h2>
+    <div class="debate">
+      <div><b>01</b>Si eres técnico, ¿tienes que aprender a vender o contratar a quien venda?</div>
+      <div><b>02</b>¿La IA va a reemplazar a los vendedores?</div>
+      <div><b>03</b>¿Qué vale más hoy: un gran producto o una audiencia que confía en ti?</div>
+    </div>
+  </div>
+  <div>
+    <div class="qr"><div><img src="img/qr-linkedin.png" alt="QR LinkedIn">LinkedIn</div><div><img src="img/qr-instagram.png" alt="QR Instagram">Instagram</div></div>
+    <div class="me" style="margin-top:24px"><img src="img/10-headshot.jpg" alt=""><div><b>Pablo Balarín</b><span>Gracias</span></div></div>
+  </div>
+</div>
+<aside class="notes">Deja esta diapo puesta durante el conversatorio. Las 3 preguntas le sirven al moderador para arrancar.</aside>
+</section>
+
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  var PARTS=['Antes de empezar','El cambio','Lo que aprendí','Para ustedes','Conversemos'];
+  document.querySelectorAll('.reveal .slides>section').forEach(function(s){
+    if(s.dataset.part===''||s.dataset.part===undefined) return;
+    var p=parseInt(s.dataset.part);
+    var f=document.createElement('div');f.className='foot';
+    f.innerHTML=PARTS.map(function(n,k){return '<span class="'+(k===p?'on':'')+'">'+n+'</span>';}).join('');
+    s.querySelector('.sl').appendChild(f);
+  });
+  Reveal.initialize({width:1280,height:720,margin:0,controls:true,progress:true,slideNumber:'c/t',hash:true,transition:'fade',center:false,plugins:[RevealNotes]});
+</script>
+</body>
+</html>

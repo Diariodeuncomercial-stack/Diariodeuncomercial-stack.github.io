@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De 0 a un motor de ventas</title>
+<link rel="stylesheet" href="reveal.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum500:#31162F; --plum400:#6A2F65; --plum300:#8D3F87; --plum200:#AB84C8; --plum100:#E5DCEF;
+  --ind500:#2A396B; --ind400:#3A4E92; --ind300:#6D81C5; --ind200:#B6C0E2; --ind100:#EDF1F8;
+  --yel300:#F2E876; --yel200:#F6F0A4; --yel100:#FBF8D2;
+  --ink900:#1C1C1C; --ink800:#262626;
+  --st900:#1C1917; --st700:#44403C; --st500:#78716C; --st200:#E7E5E4; --st100:#F5F5F4; --st50:#FAFAF9;
+  --font:'Bricolage Grotesque',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}
+html,body,.reveal-viewport,.reveal,.reveal .slides{background:var(--plum500);}
+.reveal{font-family:var(--font);color:var(--st900);}
+.reveal .slides section{width:100%;height:100%;top:0!important;padding:0;text-align:left;}
+.sl{position:relative;height:100%;display:flex;flex-direction:column;padding:92px 72px 66px;overflow:hidden;}
+.sl--center{align-items:center;justify-content:center;text-align:center;}
+.sl--mid{justify-content:center;}
+.bg-hero{background:radial-gradient(70% 55% at 50% -10%,#532350 0%,#3E1A3B 23%,#2C132A 43%,#160915 88%);color:#fff;}
+.bg-plum{background:var(--plum500);color:#fff;}
+.bg-ink{background:var(--ink900);color:#fff;}
+.bg-ind{background:var(--ind500);color:#fff;}
+.bg-light{background:var(--st50);color:var(--st900);}
+.bg-stone{background:var(--st100);color:var(--st900);}
+
+/* logo + footer */
+.mk-logo{position:absolute;top:22px;left:44px;height:58px;width:auto;z-index:6;}
+.bg-light .mk-logo.w,.bg-stone .mk-logo.w{display:none;}
+.bg-hero .mk-logo.b,.bg-plum .mk-logo.b,.bg-ink .mk-logo.b,.bg-ind .mk-logo.b{display:none;}
+.blk-tag{position:absolute;top:40px;right:48px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.55;z-index:6;}
+.footer-bar{position:absolute;bottom:0;left:0;right:0;height:34px;background:var(--yel300);color:var(--plum500);
+  font-weight:800;font-size:12.5px;letter-spacing:.04em;display:flex;align-items:center;justify-content:space-between;padding:0 44px;z-index:6;}
+.stages{display:flex;gap:6px;}
+.stages span{font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;border:1.5px solid rgba(49,22,47,.35);color:rgba(49,22,47,.6);}
+.stages span.on{background:var(--plum500);border-color:var(--plum500);color:var(--yel300);}
+
+/* type */
+.eyebrow{display:inline-block;align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:14px;}
+.sl--center>.eyebrow{align-self:center;}
+.bg-light .eyebrow,.bg-stone .eyebrow{background:var(--ind100);color:var(--ind400);}
+.bg-hero .eyebrow,.bg-plum .eyebrow,.bg-ink .eyebrow,.bg-ind .eyebrow{background:rgba(242,232,118,.14);color:var(--yel300);}
+.reveal h1{font-size:64px;font-weight:800;line-height:1.02;letter-spacing:-.03em;}
+.reveal h2{font-size:40px;font-weight:800;line-height:1.08;letter-spacing:-.025em;margin-bottom:6px;}
+.reveal h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2;}
+.lead{font-size:20px;line-height:1.45;}
+.bg-light .lead,.bg-stone .lead{color:var(--st700);}
+.bg-hero .lead,.bg-plum .lead,.bg-ink .lead,.bg-ind .lead{color:var(--plum100);}
+.accent{color:var(--yel300);}
+.ac-i{color:var(--ind400);}
+.ac-p{color:var(--plum300);}
+.hl{background:linear-gradient(transparent 58%,var(--yel300) 58%);padding:0 4px;}
+.statement{font-size:54px;font-weight:800;line-height:1.08;letter-spacing:-.03em;max-width:1000px;}
+.qmark{font-size:150px;line-height:.6;font-weight:800;color:var(--plum300);height:70px;}
+.small{font-size:13px;color:var(--st500);}
+.bg-hero .small,.bg-plum .small,.bg-ink .small,.bg-ind .small{color:var(--plum200);}
+
+/* cards & grids */
+.g{display:grid;gap:14px;}
+.g2{grid-template-columns:1fr 1fr;} .g3{grid-template-columns:repeat(3,1fr);} .g4{grid-template-columns:repeat(4,1fr);} .g5{grid-template-columns:repeat(5,1fr);}
+.card{background:#fff;border:1px solid var(--st200);border-radius:16px;padding:20px 22px;box-shadow:0 6px 22px -14px rgba(49,22,47,.3);}
+.card h3{color:var(--st900);margin-bottom:6px;}
+.card p{font-size:15.5px;line-height:1.42;color:var(--st700);}
+.card p b{color:var(--st900);}
+.dcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px 22px;}
+.dcard h3{color:#fff;margin-bottom:6px;}
+.dcard p{font-size:15.5px;line-height:1.42;color:var(--plum100);}
+.card.feat{background:var(--plum500);border-color:var(--plum500);}
+.card.feat h3{color:#fff;} .card.feat p{color:var(--plum100);} .card.feat p b{color:var(--yel300);}
+.num{width:38px;height:38px;border-radius:50%;background:var(--plum500);color:var(--yel300);font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-bottom:12px;}
+.bg-hero .num,.bg-plum .num,.bg-ink .num,.bg-ind .num{background:var(--yel300);color:var(--plum500);}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--plum500);color:var(--yel300);display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+.ic svg{width:21px;height:21px;}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:6px;background:var(--plum300);color:#fff;}
+.pill.y{background:var(--yel300);color:var(--plum500);}
+.pill.i{background:var(--ind400);}
+.row{display:flex;align-items:center;gap:12px;}
+.mt8{margin-top:8px}.mt14{margin-top:14px}.mt20{margin-top:20px}.mt28{margin-top:28px}
+.qpill{background:var(--yel300);color:var(--plum500);border-radius:14px;padding:13px 26px;font-weight:800;font-size:19px;text-align:center;}
+
+/* exercise header */
+.ex-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.timer{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:100px;padding:5px 13px;}
+
+/* route */
+.route{display:flex;justify-content:space-between;position:relative;margin-top:34px;}
+.route::before{content:"";position:absolute;top:27px;left:6%;right:6%;border-top:2.5px dashed var(--plum300);}
+.stop{position:relative;width:16%;text-align:center;}
+.stop .dot{width:56px;height:56px;border-radius:50%;background:#fff;border:2.5px solid var(--plum300);color:var(--plum400);font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+.stop.on .dot{background:var(--plum500);border-color:var(--plum500);color:var(--yel300);}
+.stop h3{font-size:18px;}
+.stop p{font-size:14px;color:var(--st700);margin-top:4px;line-height:1.3;}
+.takeaway{margin-top:30px;background:var(--plum500);color:#fff;border-radius:16px;padding:16px 24px;display:flex;align-items:center;gap:18px;}
+.takeaway b{color:var(--yel300);font-size:13px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.takeaway span{font-size:17px;font-weight:600;}
+.takeaway i{font-style:normal;color:var(--plum200);margin:0 8px;}
+
+/* who am I */
+.who{display:grid;grid-template-columns:400px 1fr;height:720px;position:relative;}
+.who-l{background:var(--plum300);padding:90px 40px 70px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+.who-l .star{position:absolute;font-size:340px;color:rgba(255,255,255,.14);line-height:1;font-weight:400;}
+.who-photo{width:116px;height:116px;border-radius:50%;object-fit:cover;border:4px solid #fff;margin-bottom:22px;}
+.who-l h2{color:var(--yel100);font-size:46px;}
+.who-l .role{color:#fff;font-size:18px;line-height:1.35;margin-top:6px;}
+.who-tag{background:#fff;color:var(--st900);border-radius:16px;padding:14px 18px;margin-top:24px;font-size:19px;line-height:1.2;}
+.who-tag b{display:block;font-size:21px;}
+.collage{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:12px;padding:36px 40px 60px 36px;background:#fff;min-height:0;}
+.collage img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:12px;box-shadow:0 10px 24px -14px rgba(49,22,47,.45);}
+.collage .w2{grid-column:span 2;}
+
+/* stats bubbles */
+.bubbles{position:relative;flex:1;}
+.bub{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:50%;}
+.bub b{font-weight:800;color:var(--yel100);letter-spacing:-.03em;line-height:1;}
+.bub>span{color:#fff;font-size:18px;margin-top:8px;}
+.bub.big b{color:var(--yel300);}
+
+/* metrics bento */
+.met .card{padding:18px 20px;}
+.met .sig{font-size:40px;font-weight:800;color:var(--ind400);letter-spacing:-.03em;line-height:1;}
+.met .en{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--st500);margin:4px 0 8px;}
+.met .card.feat .sig{color:var(--yel300);} .met .card.feat .en{color:var(--plum200);}
+
+/* stairs */
+.stairs{display:flex;align-items:flex-end;gap:10px;height:300px;}
+.stair{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px 14px 4px 4px;padding:14px;display:flex;flex-direction:column;justify-content:flex-start;}
+.stair .n{font-size:13px;font-weight:800;color:var(--yel300);}
+.stair h3{color:#fff;font-size:19px;margin-top:4px;}
+.stair p{font-size:13.5px;color:var(--plum100);margin-top:4px;line-height:1.3;}
+.excard{background:#fff;color:var(--st900);border-radius:18px;padding:24px 26px;}
+.excard .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ind400);margin-bottom:12px;}
+.exline{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--st200);font-size:16px;color:var(--st700);}
+.exline b{color:var(--st900);}
+.exres{margin-top:14px;background:var(--plum500);color:#fff;border-radius:12px;padding:14px 16px;font-size:17px;}
+.exres b{color:var(--yel300);font-size:26px;display:block;letter-spacing:-.02em;}
+
+/* venn */
+.venn-wrap{display:flex;align-items:center;gap:40px;margin-top:10px;flex:1;}
+.venn-wrap svg{width:470px;height:auto;flex-shrink:0;}
+.dims{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.dims div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;font-size:15.5px;color:#fff;font-weight:600;}
+.dims div i{font-style:normal;color:var(--yel300);margin-right:6px;font-weight:800;}
+
+/* list rows */
+.qlist{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+.qrow{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--st200);border-radius:14px;padding:10px 18px;font-size:18px;font-weight:600;color:var(--st900);}
+.qrow .num{margin:0;width:34px;height:34px;font-size:15px;}
+
+/* fill template */
+.fill{background:#fff;color:var(--st900);border-radius:18px;padding:30px 34px;font-size:30px;font-weight:600;line-height:1.5;letter-spacing:-.01em;}
+.fill u{text-decoration:none;border-bottom:3px solid var(--plum300);color:var(--plum400);padding:0 6px;font-weight:800;}
+
+/* channels table */
+.ch{display:flex;flex-direction:column;gap:9px;margin-top:16px;}
+.chrow{display:grid;grid-template-columns:270px 260px 1fr;align-items:center;gap:18px;background:#fff;border:1px solid var(--st200);border-radius:14px;padding:12px 18px;}
+.chrow .nm{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:800;}
+.chrow .nm small{display:block;font-size:12.5px;font-weight:600;color:var(--st500);}
+.chrow .cw{font-size:15px;color:var(--st700);}
+.chrow .how{font-size:15px;color:var(--st900);font-weight:600;}
+.chead{display:grid;grid-template-columns:270px 260px 1fr;gap:18px;padding:0 18px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--st500);}
+.badge-ic{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;flex-shrink:0;}
+
+/* serp mocks */
+.mock{background:#fff;border:1px solid var(--st200);border-radius:12px;padding:12px 14px;margin:12px 0 14px;font-size:12.5px;line-height:1.35;}
+.mock .u{color:#188038;font-size:11px;}
+.mock .t{color:#1a0dab;font-size:15px;font-weight:600;}
+.mock .sp{font-weight:800;font-size:11px;color:var(--st900);}
+.mock .ai{display:flex;gap:8px;align-items:flex-start;}
+.mock .ai i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--plum300),var(--ind400));flex-shrink:0;}
+
+/* stack hub */
+.hub{position:relative;flex:1;}
+.hub svg.lines{position:absolute;inset:0;width:100%;height:100%;}
+.node{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 18px;text-align:center;min-width:170px;}
+.node b{display:block;font-size:22px;color:#fff;}
+.node span{font-size:13px;color:var(--plum200);font-weight:600;}
+.node.core{background:var(--yel300);border-color:var(--yel300);min-width:200px;padding:20px 24px;}
+.node.core b{color:var(--plum500);font-size:28px;} .node.core span{color:var(--plum400);}
+.base{position:absolute;left:8%;right:8%;bottom:0;background:var(--ind500);border-radius:14px;padding:12px;text-align:center;color:#fff;font-weight:800;font-size:17px;}
+.base span{color:var(--ind200);font-weight:600;font-size:14px;margin-left:8px;}
+@keyframes dash{to{stroke-dashoffset:-40;}}
+.present .lines path{animation:dash 1.6s linear infinite;}
+
+/* tool sheet */
+.tool-h{display:flex;align-items:center;gap:18px;margin-bottom:22px;}
+.mono-ic{width:72px;height:72px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#fff;flex-shrink:0;}
+.tool-h h2{margin:0;font-size:46px;}
+.tool-h .eyebrow{margin-bottom:6px;}
+.tcols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.tcol .k{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ind400);margin-bottom:8px;}
+.tcol p{font-size:19px;line-height:1.45;}
+.tcol{padding:24px 26px;}
+.bg-ink .tcol .k{color:var(--yel300);}
+.price{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap;}
+.price .lbl{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--st500);margin-right:4px;}
+.chip{font-size:15px;font-weight:700;border-radius:100px;padding:7px 15px;background:#fff;border:1.5px solid var(--st200);color:var(--st900);}
+.chip.y{background:var(--yel300);border-color:var(--yel300);color:var(--plum500);}
+.bg-ink .chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff;}
+.bg-ink .chip.y{background:var(--yel300);border-color:var(--yel300);color:var(--plum500);}
+.bg-ink .price .lbl{color:var(--plum200);}
+.note{margin-top:14px;font-size:14px;color:var(--st500);display:flex;gap:8px;align-items:flex-start;}
+.note b{color:var(--plum400);}
+
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:22px;}
+.fstep{flex:1;background:#fff;border:1px solid var(--st200);border-radius:16px;padding:18px 16px;position:relative;}
+.fstep h3{font-size:20px;margin-bottom:6px;color:var(--st900);}
+.fstep p{font-size:16px;line-height:1.4;color:var(--st700);}
+.farrow{width:34px;display:flex;align-items:center;justify-content:center;color:var(--plum300);font-size:24px;font-weight:800;flex-shrink:0;}
+.fstep.y{background:var(--yel300);border-color:var(--yel300);}
+.fstep .tl{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--plum300);margin-bottom:8px;}
+
+/* prompt editor */
+.editor{background:var(--ink800);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;margin-top:18px;}
+.editor .bar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08);}
+.editor .bar i{width:11px;height:11px;border-radius:50%;background:#555;}
+.editor .bar span{margin-left:10px;font-size:12.5px;color:var(--plum200);font-weight:700;}
+.editor pre{font-family:var(--mono);font-size:19px;line-height:1.6;color:#EDEDED;padding:22px 26px;white-space:pre-wrap;}
+.editor pre em{font-style:normal;color:var(--yel300);}
+.editor pre .c{color:var(--plum200);}
+
+/* tables */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--st200);border-radius:16px;overflow:hidden;margin-top:18px;}
+.tbl th{background:var(--plum500);color:#fff;font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:12px 18px;text-align:left;}
+.tbl td{padding:11px 18px;font-size:16.5px;border-bottom:1px solid var(--st200);color:var(--st700);}
+.tbl tr:nth-child(even) td{background:var(--ind100);}
+.tbl td:first-child{font-weight:800;color:var(--st900);white-space:nowrap;}
+.tbl tr.tot td{background:var(--plum500)!important;color:#fff;font-size:20px;font-weight:800;border:0;}
+.tbl tr.tot td .y{color:var(--yel300);font-size:26px;}
+
+/* closing */
+.qr-card{background:#fff;border-radius:20px;padding:20px;width:250px;text-align:center;color:var(--st900);}
+.qr-card img{width:100%;border-radius:8px;}
+.qr-card p{font-size:15px;margin-top:10px;line-height:1.3;}
+.qr-card .pill{margin-top:10px;font-size:13px;}
+
+/* funnel + sequence */
+.funnel{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.fn{border-radius:12px;padding:12px 22px;display:flex;align-items:center;gap:18px;color:var(--st900);}
+.fn b{font-size:20px;font-weight:800;min-width:130px;}
+.fn span{font-size:16px;color:var(--st700);}
+.seq{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative;}
+.sq{background:#fff;border:1px solid var(--st200);border-radius:16px;padding:16px;border-top:5px solid var(--plum300);}
+.sq.y{border-top-color:var(--yel300);background:var(--plum500);}
+.sq.y h3{color:#fff}.sq.y p{color:var(--plum100)}.sq.y .d{color:var(--yel300)}
+.sq .d{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--plum300);margin-bottom:8px;}
+.sq h3{font-size:18px;margin-bottom:6px;}
+.sq p{font-size:14.5px;line-height:1.4;color:var(--st700);}
+.stages span{padding:3px 8px;font-size:10.5px;}
+
+/* motion */
+@keyframes rise{from{opacity:0;translate:0 14px;filter:blur(10px)}60%{filter:blur(0)}to{opacity:1;translate:0 0;filter:blur(0)}}
+.reveal .present .sl>*:not(.footer-bar):not(.mk-logo):not(.blk-tag){animation:rise .8s var(--ease) both;}
+.reveal .present .sl>*:nth-child(4){animation-delay:.08s}
+.reveal .present .sl>*:nth-child(5){animation-delay:.16s}
+.reveal .present .sl>*:nth-child(6){animation-delay:.24s}
+.reveal .present .sl>*:nth-child(7){animation-delay:.32s}
+@media (prefers-reduced-motion:reduce){.reveal .present .sl>*{animation:none!important}.present .lines path{animation:none!important}}
+.reveal .controls{color:var(--yel300);}
+.reveal .progress{color:var(--yel300);height:4px;}
+.reveal .slide-number{background:transparent;color:var(--st500);font-family:var(--font);font-size:12px;bottom:42px;right:110px;}
+.reveal .controls{bottom:40px;right:28px;}
+
+/* ===== Conversatorio: piezas nuevas ===== */
+.modq{position:absolute;top:30px;right:44px;max-width:600px;display:flex;align-items:center;gap:10px;z-index:6;background:var(--yel300);color:var(--plum500);border-radius:100px;padding:7px 16px 7px 8px;font-size:14.5px;font-weight:700;line-height:1.25;}
+.modq i{font-style:normal;background:var(--plum500);color:var(--yel300);border-radius:100px;padding:3px 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;}
+.vsx{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;}
+.vsx .col{border-radius:16px;padding:20px 24px;}
+.vsx .col h3{font-size:22px;margin-bottom:10px;}
+.vsx ul{list-style:none;}
+.vsx li{font-size:17px;line-height:1.38;padding:8px 0;border-top:1px solid rgba(255,255,255,.12);}
+.vsx .ok{background:var(--yel300);color:var(--plum500);} .vsx .ok li{border-color:rgba(49,22,47,.15);}
+.vsx .no{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;}
+.vsx .no li{color:var(--plum100);}
+.vsx .no li b{color:#fff;}
+.tbl.err td{font-size:15.5px;vertical-align:top;}
+.tbl.err td:first-child{white-space:normal;width:300px;}
+.tbl.err td:last-child{color:var(--plum400);font-weight:700;}
+.tbl.dark{background:transparent;border-color:rgba(255,255,255,.12);}
+.tbl.dark td{color:var(--plum100);border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.03);}
+.tbl.dark tr:nth-child(even) td{background:rgba(255,255,255,.07);}
+.tbl.dark td:first-child{color:#fff;}
+.tbl.dark td:last-child{color:var(--yel300);}
+.tbl.dark th{background:var(--yel300);color:var(--plum500);}
+.lv{display:inline-block;font-size:12.5px;font-weight:800;border-radius:100px;padding:3px 10px;}
+.lv.h{background:#FCE3E3;color:#A32020;} .lv.m{background:var(--yel100);color:#8A6A00;} .lv.l{background:#E3F4E8;color:#1E7A3C;}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;}
+.cols3 .card h3{display:flex;align-items:center;gap:10px;}
+.cols3 .card ul{list-style:none;margin-top:6px;}
+.cols3 .card li{font-size:15.5px;line-height:1.38;color:var(--st700);padding:7px 0;border-top:1px dashed var(--st200);}
+.cols3 .card li:first-child{border-top:0;}
+.cols3 .card li b{color:var(--st900);}
+.pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px;}
+.pl{border-radius:16px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;}
+.pl img{width:100%;height:150px;object-fit:cover;}
+.pl .ph{height:150px;display:flex;align-items:center;justify-content:center;background:rgba(242,232,118,.12);color:var(--yel300);}
+.pl .ph svg{width:58px;height:58px;}
+.pl div.t{padding:14px 16px;}
+.pl h3{color:#fff;font-size:20px;}
+.pl p{font-size:14.5px;line-height:1.38;color:var(--plum100);margin-top:6px;}
+.pl.y{background:var(--yel300);border-color:var(--yel300);} .pl.y h3{color:var(--plum500);} .pl.y p{color:var(--plum400);}
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;}
+.dash .card .when{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ind400);}
+.dash .card.feat .when{color:var(--yel300);}
+.dash .card ul{list-style:none;margin-top:8px;}
+.dash .card li{font-size:16px;line-height:1.38;padding:8px 0;border-top:1px dashed var(--st200);color:var(--st700);}
+.dash .card.feat li{color:var(--plum100);border-color:rgba(255,255,255,.15);}
+.dash .card li:first-child{border-top:0;}
+.cuts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center;}
+.cuts .k{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--st500);margin-right:4px;}
+
+/* ===== v2: etapas, "se rompió", valores ===== */
+.route .stop p b{color:var(--plum400);}
+.stop.p .dot{background:var(--yel300);border-color:var(--yel300);color:var(--plum500);}
+.broke{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:12px;background:#fff;border:1.5px solid #F3C9C9;border-radius:14px;padding:12px 18px;margin-top:14px;}
+.broke .bl{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:4px 10px;white-space:nowrap;}
+.broke .bl.x{background:#FCE3E3;color:#A32020;}
+.broke .bl.ok{background:#E3F4E8;color:#1E7A3C;}
+.broke span.t{font-size:15.5px;line-height:1.38;color:var(--st700);}
+.broke span.t b{color:var(--st900);}
+.bg-hero .broke,.bg-ink .broke{background:rgba(255,255,255,.05);border-color:rgba(255,120,120,.35);}
+.bg-hero .broke span.t{color:var(--plum100);} .bg-hero .broke span.t b{color:#fff;}
+.fix2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;}
+.fixc{background:#fff;border:1px solid var(--st200);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;}
+.fixc h3{font-size:22px;}
+.fixc .r{display:flex;gap:12px;align-items:flex-start;}
+.fixc .r .bl{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:4px 10px;white-space:nowrap;margin-top:2px;}
+.fixc .r .bl.x{background:#FCE3E3;color:#A32020;} .fixc .r .bl.ok{background:#E3F4E8;color:#1E7A3C;} .fixc .r .bl.i{background:var(--ind100);color:var(--ind400);}
+.fixc .r p{font-size:16px;line-height:1.4;color:var(--st700);}
+.fixc .r p b{color:var(--st900);}
+.when-chip{display:inline-block;font-size:11.5px;font-weight:800;border-radius:100px;padding:3px 10px;background:var(--ind100);color:var(--ind400);white-space:nowrap;}
+.when-chip.e4{background:var(--plum500);color:var(--yel300);}
+.vals{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px;}
+.val{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px 18px;display:flex;flex-direction:column;}
+.val .vn{font-size:44px;font-weight:800;color:var(--plum300);line-height:1;letter-spacing:-.03em;}
+.val h3{color:#fff;font-size:21px;margin:10px 0 8px;line-height:1.15;}
+.val p{font-size:15px;line-height:1.42;color:var(--plum100);}
+.val.y{background:var(--yel300);border-color:var(--yel300);}
+.val.y .vn{color:var(--plum400);} .val.y h3{color:var(--plum500);} .val.y p{color:var(--plum400);}
+.lead-bar{margin-top:18px;border-left:4px solid var(--yel300);padding:6px 0 6px 18px;font-size:19px;color:var(--plum100);}
+.lead-bar b{color:#fff;}
+
+/* ===== v3: historia ===== */
+.reveal h2.story{font-size:42px;line-height:1.12;max-width:1080px;margin-bottom:4px;}
+.next{position:absolute;right:72px;bottom:52px;font-size:15px;font-weight:700;color:var(--plum300);display:flex;align-items:center;gap:8px;z-index:5;}
+.next::before{content:"→";font-size:18px;}
+.bg-hero .next,.bg-ink .next{color:var(--yel300);}
+.reveal .slide-number{bottom:auto;top:44px;right:48px;}
+.ab{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:16px;margin-top:22px;align-items:stretch;}
+.ab .side{border-radius:16px;padding:20px 22px;}
+.ab .side h3{font-size:22px;margin-bottom:10px;}
+.ab .side ul{list-style:none;}
+.ab .side li{font-size:16px;line-height:1.38;padding:7px 0;border-top:1px solid rgba(0,0,0,.08);}
+.ab .side li:first-child{border-top:0;}
+.ab .then{background:#fff;border:1px solid var(--st200);} .ab .then h3{color:var(--st500);} .ab .then li{color:var(--st700);}
+.ab .now{background:var(--plum500);color:#fff;} .ab .now h3{color:var(--yel300);} .ab .now li{color:var(--plum100);border-color:rgba(255,255,255,.12);}
+.ab .path{display:flex;flex-direction:column;gap:8px;justify-content:center;}
+.ab .path div{display:flex;align-items:center;gap:14px;background:var(--ind100);border-radius:12px;padding:11px 16px;}
+.ab .path div b{width:30px;height:30px;border-radius:50%;background:var(--ind400);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.ab .path div span{font-size:16px;color:var(--st700);} .ab .path div span strong{color:var(--st900);}
+.ab .path div.p{background:var(--yel300);} .ab .path div.p b{background:var(--plum500);color:var(--yel300);}
+.pts{display:flex;flex-direction:column;gap:10px;margin-top:20px;max-width:1020px;}
+.pt{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--st200);border-radius:14px;padding:14px 20px;}
+.pt .num{margin:0;width:34px;height:34px;font-size:15px;}
+.pt p{font-size:18px;line-height:1.4;color:var(--st700);} .pt p b{color:var(--st900);}
+.bg-hero .pt{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);} .bg-hero .pt p{color:var(--plum100);} .bg-hero .pt p b{color:#fff;}
+.key{margin-top:18px;background:var(--yel300);color:var(--plum500);border-radius:14px;padding:13px 22px;font-weight:800;font-size:19px;max-width:1020px;}
+.recap{display:flex;flex-direction:column;gap:7px;margin-top:16px;}
+.recap div{display:flex;gap:12px;align-items:baseline;font-size:17px;color:var(--st700);}
+.recap div b{color:var(--plum400);min-width:92px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- 1 Portada -->
+<section class="bg-hero" data-stage="0">
+<div class="sl sl--mid">
+  <img class="mk-logo w" src="img/logo-makers-white.png" alt="Makers">
+  <svg style="position:absolute;top:0;right:0;width:520px;height:420px;opacity:.35" viewBox="0 0 520 420"><defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="#AB84C8"/></pattern><radialGradient id="fd" cx="1" cy="0" r="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="dm"><rect width="520" height="420" fill="url(#fd)"/></mask></defs><rect width="520" height="420" fill="url(#dots)" mask="url(#dm)"/></svg>
+  <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center">
+    <div>
+      <span class="eyebrow">Conversatorio · Comunidad Makers</span>
+      <h1 style="font-size:84px">De 0 a un<br><span class="accent">motor de ventas</span></h1>
+      <p class="lead" style="margin-top:18px;font-size:23px;max-width:600px">La historia de cómo armamos las ventas de yavendió!, con los errores incluidos.</p>
+      <div class="row" style="margin-top:34px;gap:14px">
+        <img src="img/10-headshot.jpg" alt="" style="width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid var(--plum300)">
+        <div><div style="font-size:20px;font-weight:800">Pablo Balarín</div><div style="font-size:15px;color:var(--plum200)">Partner Manager en yavendió! · Jueves 3 dic</div></div>
+      </div>
+    </div>
+    <div style="position:relative;display:flex;justify-content:center">
+      <div style="position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(141,63,135,.75),rgba(141,63,135,0) 70%);top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+      <img src="img/12-charla.jpg" alt="Pablo Balarín dando una charla" style="position:relative;width:330px;height:330px;border-radius:50%;object-fit:cover;object-position:center 30%;border:6px solid rgba(255,255,255,.12);box-shadow:0 30px 70px -20px rgba(0,0,0,.7)">
+    </div>
+  </div>
+</div>
+<aside class="notes">Moderador: bienvenida y presentación. Tú: "No les vengo a dar teoría. Les cuento cómo armamos las ventas de yavendió!, en orden, con lo que salió mal."</aside>
+</section>
+
+<!-- 2 Quién soy -->
+<section class="bg-light" data-stage="0">
+<div class="who">
+  <div class="who-l">
+    <img class="mk-logo w" src="img/logo-makers-white.png" alt="Makers" style="display:block">
+    <span class="star" style="right:-90px;top:-130px">✱</span><span class="star" style="left:-110px;bottom:-170px">✱</span>
+    <img class="who-photo" src="img/10-headshot.jpg" alt="Pablo Balarín">
+    <h2>Pablo Balarín</h2>
+    <div class="role">Partner Manager en <b>yavendió!</b><br><span style="opacity:.8;font-size:16px">IA que vende por WhatsApp e Instagram</span></div>
+    <div class="who-tag"><b>2,000+ reuniones · 380+ cuentas</b>y 3M+ visualizaciones de contenido</div>
+  </div>
+  <div class="collage">
+    <img src="img/12-charla.jpg" alt="" style="object-position:center 30%">
+    <img class="w2" src="img/13-ecommerce-day.jpg" alt="" style="object-position:center 45%">
+    <img src="img/15-encuentro-emprendedor.jpg" alt="" style="object-position:88% 40%">
+    <img class="w2" src="img/03-escenario-grupo.jpg" alt="" style="object-position:center 40%">
+    <img src="img/04-surf-1.jpg" alt="">
+    <img src="img/06-graduacion.jpg" alt="" style="object-position:center 25%">
+    <img src="img/07-montana.jpg" alt="" style="object-position:center 60%">
+    <img src="img/09-paracaidas.jpg" alt="" style="object-position:center 45%">
+    <img class="w2" src="img/14-charla-publico.jpg" alt="" style="object-position:center 40%">
+  </div>
+</div>
+<aside class="notes">Moderador: "¿Quién es Pablo y cómo llegó a ventas?" Tú, 2 minutos: de Sales Lead a Partner Manager. Las fotos de surf, montaña y paracaídas las retomas al final.</aside>
+</section>
+
+<!-- 3 Antes y hoy -->
+<section class="bg-light" data-stage="0">
+<div class="sl sl--mid">
+  <img class="mk-logo b" src="img/logo-makers-black.png" alt="Makers"><img class="mk-logo w" src="img/logo-makers-white.png" alt="">
+  <span class="eyebrow">La historia en una diapo</span>
+  <h2 class="story">Pasamos de "vendo yo" a un sistema que vende. <span class="ac-p">Así fue el camino.</span></h2>
+  <div class="ab">
+    <div class="side then"><h3>Antes</h3><ul><li>Yo, una agenda y anuncios</li><li>+1,000 oportunidades en mi cabeza</li><li>Vendíamos sin saber bien por qué</li></ul></div>
+    <div class="path">
+      <div><b>1</b><span><strong>Encontrar:</strong> a quién le duele y dónde está</span></div>
+      <div><b>2</b><span><strong>Llegar:</strong> las primeras ventas y lo que se rompió</span></div>
+      <div><b>3</b><span><strong>Ordenar:</strong> medir y convertirlo en sistema</span></div>
+      <div><b>4</b><span><strong>Escalar:</strong> equipo, partners y canales</span></div>
+      <div class="p"><b>★</b><span><strong>La persona:</strong> el mindset que sostiene todo</span></div>
+    </div>
+    <div class="side now"><h3>Hoy</h3><ul><li>Un proceso escrito y medido</li><li>Seguimientos que corren solos</li><li>Partners y equipo que venden con nosotros</li></ul></div>
+  </div>
+  <div class="next">Empecemos por el principio: ¿a quién le vendemos?</div>
+</div>
+<aside class="notes">Esta es la diapo mapa: todo lo que viene explica cómo pasamos de la columna izquierda a la derecha, en 4 etapas. Moderador: "¿Cómo fue el camino, de cero a hoy?"</aside>
+</section>
+
+<!-- 4 Mercado -->
+<section class="bg-light" data-stage="1">
+<div class="sl sl--mid">
+  <img class="mk-logo b" src="img/logo-makers-black.png" alt="Makers"><img class="mk-logo w" src="img/logo-makers-white.png" alt="">
+  <span class="eyebrow">Etapa 1 · Encontrar</span>
+  <h2 class="story">Primero entendimos <span class="ac-p">a quién le dolía de verdad</span></h2>
+  <div class="pts">
+    <div class="pt"><div class="num">1</div><p><b>El mercado:</b> pymes y ecommerce de LatAm que ya venden por WhatsApp e Instagram.</p></div>
+    <div class="pt"><div class="num">2</div><p><b>El dolor:</b> no alcanzan a responder, pierden ventas de noche y el dueño atiende todo.</p></div>
+    <div class="pt"><div class="num">3</div><p><b>La prueba:</b> en las primeras demos escuchábamos el mismo problema, con las mismas palabras.</p></div>
+  </div>
+  <div class="key">El mercado no se adivina: se confirma hablando con gente que tiene el problema.</div>
+  <div class="next">Pero no todos los que tenían el dolor eran buenos clientes</div>
+</div>
+<aside class="notes">Moderador: "¿Cómo supieron que había mercado?" Las demos fueron nuestro customer discovery.</aside>
+</section>
+
+<!-- 5 ICP -->
+<section class="bg-hero" data-stage="1">
+<div class="sl sl--mid">
+  <img class="mk-logo w" src="img/logo-makers-white.png" alt="Makers">
+  <span class="eyebrow">Etapa 1 · Encontrar</span>
+  <h2 class="story">En las demos aprendimos <span class="accent">quién compra y se queda</span></h2>
+  <div class="vsx">
+    <div class="col ok"><h3>Sí es nuestro cliente ideal</h3><ul>
+      <li>Ya vende por chat y le llegan muchos mensajes</li>
+      <li>El dueño decide, y rápido</li>
+      <li>Su venta es simple: pregunta, compara y paga</li></ul></div>
+    <div class="col no"><h3>No es nuestro cliente hoy</h3><ul>
+      <li><b>Venta compleja</b> de ticket alto</li>
+      <li><b>Necesita aprobación</b> de alguien que no está en la demo</li>
+      <li><b>Desconfía</b> de que un bot hable con sus clientes</li></ul></div>
+  </div>
+  <div class="next">Con el cliente claro, la pregunta fue: ¿dónde lo encontramos?</div>
+</div>
+<aside class="notes">Moderador: "¿Cómo definieron a su cliente ideal?" La columna derecha salió de las objeciones que más se repetían. Decir "no es mi cliente" te ahorra demos que no cierran y clientes que se van. [PABLO: ajusta los criterios a tu lenguaje.]</aside>
+</section>
+
+<!-- 6 Ecosistema -->
+<section class="bg-light" data-stage="1">
+<div class="sl sl--mid">
+  <img class="mk-logo b" src="img/logo-makers-black.png" alt="Makers"><img class="mk-logo w" src="img/logo-makers-white.png" alt="">
+  <span class="eyebrow">Etapa 1 · Encontrar</span>
+  <h2 class="story">Ese cliente vive en 4 lugares, <span class="ac-p">y no entramos a todos a la vez</span></h2>
+  <div class="chead mt14"><span>Dónde vive</span><span>Por qué está ahí</span><span>Cuándo entramos</span></div>
+  <div class="ch" style="margin-top:8px">
+    <div class="chrow"><div class="nm"><span class="badge-ic" style="background:var(--plum300)">M</span><div>Meta<small>Instagram · Facebook · WhatsApp</small></div></div><div class="cw">Ahí vende todos los días</div><div class="how"><span class="when-chip">Etapa 2</span> desde el día 1</div></div>
+    <div class="chrow"><div class="nm"><span class="badge-ic" style="background:var(--plum400)">R</span><div>Redes personales<small>Contenido de ventas e IA</small></div></div><div class="cw">Consume contenido para aprender</div><div class="how"><span class="when-chip">Etapa 2</span> personal branding</div></div>
+    <div class="chrow"><div class="nm"><span class="badge-ic" style="background:var(--plum500)">P</span><div>Agencias y consultores<small>Quienes ya lo asesoran</small></div></div><div class="cw">Ya tienen su confianza</div><div class="how"><span class="when-chip e4">Etapa 4</span> partners</div></div>
+    <div class="chrow"><div class="nm"><span class="badge-ic" style="background:var(--ind400)">C</span><div>Comunidades y eventos<small>Ecommerce, emprendimiento</small></div></div><div class="cw">Ahí aprende y se junta</div><div class="how"><span class="when-chip e4">Etapa 4</span> eventos</div></div>
+  </div>
+  <div class="next">Arrancamos por lo más rápido: Meta</div>
+</div>
+<aside class="notes">Moderador: "¿Dónde está ese cliente?" Clave: no hace falta estar en todos. Elige el más rápido para empezar y suma los demás cuando tengas el proceso ordenado.</aside>
+</section>
+
+<!-- 7 Primeras ventas -->
+<section class="bg-stone" data-stage="2">
+<div class="sl sl--mid">
+  <img class="mk-logo b" src="img/logo-makers-black.png" alt="Makers"><img class="mk-logo w" src="img/logo-makers-white.png" alt="">
+  <span class="eyebrow">Etapa 2 · Llegar</span>
+  <h2 class="story">Las primeras ventas fueron <span class="ac-p">anuncios y demos 1 a 1</span></h2>
+  <div class="flow">
+    <div class="fstep"><div class="tl">1</div><h3>Anuncio en Meta</h3><p>Instagram y Facebook.</p></div><div class="farrow">→</div>
+    <div class="fstep"><div class="tl">2</div><h3>Agenda una demo</h3><p>Desde un link.</p></div><div class="farrow">→</div>
+    <div class="fstep"><div class="tl">3</div><h3>Demo 1 a 1</h3><p>Varias al día.</p></div><div class="farrow">→</div>
+    <div class="fstep"><div class="tl">4</div><h3>Seguimiento</h3><p>A mano, por WhatsApp.</p></div><div class="farrow">→</div>
+    <div class="fstep y"><div class="tl" style="color:var(--plum400)">5</div><h3>Pago</h3><p style="color:var(--plum400)">Link de pago.</p></div>
+  </div>
+  <div class="g g2 mt20">
+    <div class="card"><h3><span class="pill i">Inbound</span> Que te encuentren</h3><p>Anuncios que llevan a la demo y <b>contenido personal</b> con casos reales: 3M+ visualizaciones.</p></div>
+    <div class="card"><h3><span class="pill">Outbound</span> Ir a buscarlos</h3><p>Listas de prospectos con IA y <b>mensajes 1 a 1</b>. La IA redacta, tú envías.</p></div>
+  </div>
+  <div class="next">Funcionó… hasta que llegó el volumen</div>
+</div>
+<aside class="notes">Moderador: "¿Cómo fueron las primeras ventas?" Cuenta un día de esa época: demos seguidas, seguimientos de noche, todo en tu cabeza.</aside>
+</section>
+
+<!-- 8 Lo que se rompió -->
+<section class="bg-light" data-stage="2">
+<div class="sl sl--mid">
+  <img class="mk-logo b" src="img/logo-makers-black.png" alt="Makers"><img class="mk-logo w" src="img/logo-makers-white.png" alt="">
+  <span class="eyebrow">Etapa 2 · Llegar</span>
+  <h2 class="story">Con el volumen, <span class="ac-p">se nos rompieron dos cosas</span></h2>
+  <div class="fix2">
+    <div class="fixc">
+      <h3>1 · La gente agendaba y no llegaba</h3>
+      <div class="r"><span class="bl x">Por qué</span><p>Confirmábamos con <b>un link en frío</b>. El lead ni se acordaba de haber agendado.</p></div>
+      <div class="r"><span class="bl ok">Arreglo</span><p>Mensaje con tu nombre, cómo llegó, una razón para ir y <b>una pregunta</b>.</p></div>
+    </div>
+    <div class="fixc">
+      <h3>2 · Las ventas se enfriaban</h3>
+      <div class="r"><span class="bl x">Por qué</span><p>El seguimiento vivía en mi memoria, con <b>+1,000 oportunidades</b> abiertas.</p></div>
+      <div class="r"><span class="bl ok">Arreglo</span><p><b>14 días de seguimiento</b> por correo, WhatsApp y llamada.</p></div>
+    </div>
+  </div>
+  <div class="key">Arreglábamos incendios uno por uno. Nos faltaba ver el tablero completo.</div>
+  <div class="next">Para eso, primero había que medir</div>
+</div>
+<aside class="notes">Moderador: "¿Qué fue lo primero que salió mal?" Aprendizajes: antes de culpar al lead, revisa lo que le mandas; quien no compra en la demo no está perdido, necesita varios toques.</aside>
+</section>
+
+<!-- 9 Medir -->
+<section class="bg-light" data-stage="3">
+<div class="sl sl--mid">
+  <img class="mk-logo b" src="img/logo-makers-black.png" alt="Makers"><img class="mk-logo w" src="img/logo-makers-white.png" alt="">
+  <span class="eyebrow">Etapa 3 · Ordenar</span>
+  <h2 class="story">Para dejar de apagar incendios, <span class="ac-p">empezamos a medir 6 números</span></h2>
+  <div class="g g3 met mt20">
+    <div class="card"><div class="sig">CAC</div><div class="en">Costo de adquisición</div><p>Cuánto cuesta conseguir un cliente, por canal.</p></div>
+    <div class="card feat"><div class="sig">LTV</div><div class="en">Valor del cliente</div><p>Lo que deja mientras se queda. <b>Tiene que ser ≥ 3× CAC.</b></p></div>
+    <div class="card"><div class="sig">Churn</div><div class="en">Cancelación</div><p>Qué % de clientes se va cada mes.</p></div>
+    <div class="card"><div class="sig">Asistencia</div><div class="en">Show rate</div><p>De los que agendan, cuántos llegan a la demo.</p></div>
+    <div class="card"><div class="sig">Cierre</div><div class="en">Conversión</div><p>De las demos, cuántas terminan en pago.</p></div>
+    <div class="card"><div class="sig">Ticket</div><div class="en">Ticket promedio</div><p>Cuánto paga cada cliente. Planes desde US$198 al mes.</p></div>
+  </div>
+  <div class="next">Y los números nos mostraron un problema que no veíamos: el churn</div>
+</div>
+<aside class="notes">Moderador: "¿Qué números hay que tener claros antes de escalar?" Si el LTV no es al menos 3 veces el CAC, escalar solo te hace perder plata más rápido. Asistencia y cierre son los que más rápido mueves.</aside>
+</section>
+
+<!-- 10 Churn -->
+<section class="bg-stone" data-stage="3">
+<div class="sl sl--mid">
+  <img class="mk-logo b" src="img/logo-makers-black.png" alt="Makers"><img class="mk-logo w" src="img/logo-makers-white.png" alt="">
+  <span class="eyebrow">Etapa 3 · Ordenar</span>
+  <h2 class="story">El churn nacía en la venta, <span class="ac-p">y avisaba antes de pasar</span></h2>
+  <div class="broke" style="margin-top:12px"><span class="bl x">El error</span><span class="t">Se vendía <b>"listo en 2 horas"</b> y en la realidad toma <b>1 a 2 semanas</b>.</span><span class="bl ok">Arreglo</span><span class="t">Expectativas reales desde la demo y onboarding acompañado.</span></div>
+  <table class="tbl" style="margin-top:14px">
+    <tr><th style="width:430px">Señal temprana</th><th>Cómo la atacamos</th></tr>
+    <tr><td>No conecta su WhatsApp la primera semana</td><td>Sesión en vivo de conexión, de lunes a viernes</td></tr>
+    <tr><td>No termina la configuración en 2 semanas</td><td>Yago, nuestro asistente de IA 24/7, y una guía paso a paso</td></tr>
+    <tr><td>Bajan sus conversaciones</td><td>Revisamos su asistente y lo invitamos a las clases de ecommerce</td></tr>
+    <tr><td>Pide pausar o un descuento</td><td>Hablamos de valor antes que de precio</td></tr>
+  </table>
+  <div class="next">Con los números claros, convertimos lo que yo hacía en un sistema</div>
+</div>
+<aside class="notes">Moderador: "¿Cómo se dan cuenta de que un cliente se va a ir?" El churn casi nunca es sorpresa: se ve en las primeras 2 semanas. [PABLO: valida que sean las señales que miran hoy.]</aside>
+</section>
+
+<!-- 11 Sistema -->
+<section class="bg-hero" data-stage="3">
+<div class="sl sl--mid">
+  <img class="mk-logo w" src="img/logo-makers-white.png" alt="Makers">
+  <span class="eyebrow">Etapa 3 · Ordenar</span>
+  <h2 class="story">Lo que yo hacía a mano <span class="accent">se volvió un sistema, en 4 pasos</span></h2>
+  <div class="stairs mt14" style="height:250px">
+    <div class="stair" style="height:52%"><span class="n">1 · Hacerlo</span><h3>A mano</h3><p>Aprendes qué funciona cerrando tú.</p></div>
+    <div class="stair" style="height:68%"><span class="n">2 · Escribirlo</span><h3>Playbook</h3><p>Precios, objeciones y guiones en un documento.</p></div>
+    <div class="stair" style="height:84%"><span class="n">3 · Medirlo</span><h3>Puntaje con IA</h3><p>Cada reunión se puntúa y llega un resumen diario.</p></div>
+    <div class="stair" style="height:100%;background:var(--yel300);border-color:var(--yel300)"><span class="n" style="color:var(--plum500)">4 · Automatizarlo</span><h3 style="color:var(--plum500)">Corre solo</h3><p style="color:var(--plum400)">Agenda de prioridades a las 7:30 am y seguimientos sin depender de mi memoria.</p></div>
+  </div>
+  <div class="broke"><span class="bl x">El error</span><span class="t"><b>CRM sucio:</b> oportunidades duplicadas y números que no cuadraban.</span><span class="bl ok">Arreglo</span><span class="t">Un solo registro por lead. Sin datos limpios, no hay sistema.</span></div>
+  <div class="next">Un sistema se puede multiplicar. Pero no lo puedes multiplicar solo</div>
+</div>
+<aside class="notes">Moderador: "¿Cómo pasaron de vender a mano a tener un sistema?" No automatices algo que todavía no sabes hacer a mano.</aside>
+</section>
+
+<!-- 12 Equipo -->
+<section class="bg-light" data-stage="4">
+<div class="sl sl--mid">
+  <img class="mk-logo b" src="img/logo-makers-black.png" alt="Makers"><img class="mk-logo w" src="img/logo-makers-white.png" alt="">
+  <span class="eyebrow">Etapa 4 · Escalar</span>
+  <h2 class="story">Para escalar, el founder <span class="ac-p">deja de ser el único que vende</span></h2>
+  <div class="g g3 mt20">
+    <div class="card"><h3>Perfil de producto</h3><p>Construye y busca la solución perfecta. Su fuerza es el <b>cómo</b>.</p></div>
+    <div class="card"><h3>Perfil comercial</h3><p>Escucha, aguanta el "no" y empuja el cierre. Su fuerza es el <b>quién</b> y el <b>cuándo</b>.</p></div>
+    <div class="card feat"><h3>Liderar</h3><p>Es un tercer rol: junta a los dos y <b>prioriza el talento</b>.</p></div>
+  </div>
+  <div class="key">Nadie nace sabiendo vender: contrata rasgos, entrena la técnica.</div>
+  <div class="cuts"><span class="chip y">Curiosidad</span><span class="chip">Escucha</span><span class="chip">Resiliencia al "no"</span><span class="chip">Disciplina de seguimiento</span><span class="chip">Hambre propia</span><span class="chip">Que se deje entrenar</span></div>
+  <div class="next">Y además del equipo, sumamos a otros que ya tenían la confianza del cliente</div>
+</div>
+<aside class="notes">Moderador: "Si soy técnico, ¿tengo que vender yo para siempre?" La mayoría en Makers son founders de tech y producto. Está bien que vendas al inicio para aprender; tu trabajo como líder es encontrar y formar al perfil comercial. [PABLO: cómo se armó el equipo comercial en yavendió!, o a quién formaste.]</aside>
+</section>
+
+<!-- 13 Partners -->
+<section class="bg-light" data-stage="4">
+<div class="sl sl--mid">
+  <img class="mk-logo b" src="img/logo-makers-black.png" alt="Makers"><img class="mk-logo w" src="img/logo-makers-white.png" alt="">
+  <span class="eyebrow">Etapa 4 · Escalar</span>
+  <h2 class="story">Sumamos partners: <span class="ac-p">otros que venden con nosotros</span></h2>
+  <div class="g g2 mt20">
+    <div class="card feat"><h3>Partners</h3><p>Agencias, comunidades y consultores que <b>recomiendan yavendió!</b> a sus negocios, a cambio de una comisión.</p></div>
+    <div class="card"><h3>Eventos con partners</h3><p>Anuncios → grupo de WhatsApp → sesión en vivo → venta. <b>Un evento trae unos 20 leads.</b></p></div>
+  </div>
+  <div class="broke"><span class="bl x">El error</span><span class="t">Sumamos sin filtro: <b>de 170 partners, solo 12 traían leads</b> y 5 hacían casi el 90%.</span><span class="bl ok">Arreglo</span><span class="t">Filtro de entrada y foco en los mejores.</span></div>
+  <div class="key">Más partners no es más crecimiento. Unos pocos buenos, sí.</div>
+  <div class="next">Entonces, ¿por qué canal conviene escalar?</div>
+</div>
+<aside class="notes">Moderador: "¿Cómo escalaron sin pagar más anuncios?" A esto se le llama allbound: inbound + outbound + terceros que venden contigo. Ejemplo: el evento con Rafael Mitma.</aside>
+</section>
+
+<!-- 14 Canales -->
+<section class="bg-stone" data-stage="4">
+<div class="sl sl--mid">
+  <img class="mk-logo b" src="img/logo-makers-black.png" alt="Makers"><img class="mk-logo w" src="img/logo-makers-white.png" alt="">
+  <span class="eyebrow">Etapa 4 · Escalar</span>
+  <h2 class="story">El canal para empezar <span class="ac-p">no es el canal para escalar</span></h2>
+  <table class="tbl" style="margin-top:16px">
+    <tr><th>Canal</th><th>Costo</th><th>Para qué sirve</th></tr>
+    <tr><td>Anuncios en Meta</td><td><span class="lv h">Alto y sube</span></td><td>Validar rápido y llenar la agenda</td></tr>
+    <tr><td>Contenido personal</td><td><span class="lv l">Bajo</span></td><td>Construir confianza; lento, pero se acumula</td></tr>
+    <tr><td>Eventos</td><td><span class="lv m">Medio</span></td><td>Picos de leads</td></tr>
+    <tr><td>Partners</td><td><span class="lv l">Bajo</span></td><td>Escalar con menos costo, si eliges bien</td></tr>
+  </table>
+  <div class="key">Para bajar costos: que más gente llegue a la demo, califica antes y mueve volumen a partners.</div>
+  <div class="next">Todo esto tiene algo en común: alguien que no se rinde</div>
+</div>
+<aside class="notes">Moderador: "¿Por qué canal conviene escalar?" Lo que miro siempre: a diario, oportunidades sin próximo paso; cada semana, asistencia, cierre y CAC por canal; cada mes, churn y LTV/CAC.</aside>
+</section>
+
+<!-- 15 Mindset -->
+<section class="bg-hero" data-stage="5">
+<div class="sl sl--mid">
+  <img class="mk-logo w" src="img/logo-makers-white.png" alt="Makers">
+  <span class="eyebrow">La persona</span>
+  <h2 class="story">Nada de esto aguanta <span class="accent">si la persona no aguanta</span></h2>
+  <p class="lead">El mindset bulletproof de quien saca una empresa adelante:</p>
+  <div class="vals">
+    <div class="val"><span class="vn">01</span><h3>Disciplina</h3><p>Hacer lo que toca aunque no tengas ganas. La motivación va y viene.</p></div>
+    <div class="val"><span class="vn">02</span><h3>Resiliencia</h3><p>Cien "no" antes de un "sí". Cada caída es información.</p></div>
+    <div class="val"><span class="vn">03</span><h3>Motor propio</h3><p>No depender del aplauso, del bono ni del jefe. Tu porqué es tuyo.</p></div>
+    <div class="val"><span class="vn">04</span><h3>Ejecutar antes que perfeccionar</h3><p>Empieza hoy con lo que tienes. Lo perfecto llega iterando.</p></div>
+    <div class="val y"><span class="vn">05</span><h3>A prueba de balas</h3><p>Un mes malo no baja tu estándar. Te hace más duro.</p></div>
+  </div>
+  <div class="next">Y ese mindset no se tiene: se entrena</div>
+</div>
+<aside class="notes">Moderador: "¿Qué tiene que tener alguien para sacar una empresa adelante?" Un ejemplo tuyo por valor. Ejecución: el canal de partners arrancó a mano, imperfecto. [PABLO: elige tus historias.]</aside>
+</section>
+
+<!-- 16 Hábitos -->
+<section class="bg-ink" data-stage="5">
+<div class="sl sl--mid">
+  <img class="mk-logo w" src="img/logo-makers-white.png" alt="Makers">
+  <span class="eyebrow">La persona</span>
+  <h2 class="story">El mindset <span class="accent">se entrena todos los días</span></h2>
+  <div class="pillars">
+    <div class="pl"><img src="img/04-surf-1.jpg" alt=""><div class="t"><h3>Deporte</h3><p>Entrenar el cuerpo entrena la disciplina.</p></div></div>
+    <div class="pl"><img src="img/09-paracaidas.jpg" alt="" style="object-position:center 45%"><div class="t"><h3>Retos</h3><p>Hacer lo que da miedo te enseña a decidir bajo presión.</p></div></div>
+    <div class="pl"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.5 2.2-4 4.8-4 8a4 4 0 0 0 8 0c0-3.2-1.5-5.8-4-8z"/><path d="M12 15v6M8 21h8"/></svg></div><div class="t"><h3>Comida y descanso</h3><p>Tu energía es tu herramienta de trabajo.</p></div></div>
+    <div class="pl"><img src="img/07-montana.jpg" alt="" style="object-position:center 60%"><div class="t"><h3>Fe</h3><p>Algo más grande que tú, para cuando los números no salen.</p></div></div>
+    <div class="pl y"><div class="ph" style="background:rgba(49,22,47,.08);color:var(--plum500)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></div><div class="t"><h3>Dar el ejemplo</h3><p>Tu equipo copia lo que haces, no lo que dices.</p></div></div>
+  </div>
+</div>
+<aside class="notes">Moderador: "¿Cómo se entrena ese mindset?" [PABLO: tu rutina real: a qué hora entrenas, el surf, qué comes, tu fe, cómo te levantas después de un mes malo.]</aside>
+</section>
+
+<!-- 17 Cierre -->
+<section class="bg-light" data-stage="5">
+<div style="display:grid;grid-template-columns:1fr 1.05fr;height:100%">
+  <div class="sl sl--mid" style="padding-right:30px">
+    <img class="mk-logo b" src="img/logo-makers-black.png" alt="Makers">
+    <span class="eyebrow">En resumen</span>
+    <h1 style="font-size:40px;line-height:1.12">De "vendo yo" a un sistema que vende.</h1>
+    <div class="recap">
+      <div><b>Encontrar</b>a quién le duele y dónde está</div>
+      <div><b>Llegar</b>rápido, y arreglar lo que se rompe</div>
+      <div><b>Ordenar</b>medir y volverlo sistema</div>
+      <div><b>Escalar</b>con equipo y partners</div>
+      <div><b>Sostener</b>con un mindset a prueba de balas</div>
+    </div>
+    <p class="lead mt20" style="font-weight:800;color:var(--plum400)">¿Preguntas?</p>
+    <div class="row" style="margin-top:12px;gap:14px">
+      <img src="img/10-headshot.jpg" alt="" style="width:60px;height:60px;border-radius:50%;object-fit:cover">
+      <div><div style="font-size:21px;font-weight:800;color:var(--ind500)">Pablo Balarín</div><div style="font-size:15px;color:var(--st700)">Partner Manager en yavendió!</div></div>
+    </div>
+  </div>
+  <div class="bg-hero" style="display:flex;align-items:center;justify-content:center;gap:22px;position:relative">
+    <div class="qr-card"><img src="img/qr-linkedin.png" alt="QR LinkedIn"><p>¿Armando tu flujo de ventas? Conversemos</p><span class="pill y">LinkedIn</span></div>
+    <div class="qr-card"><img src="img/qr-instagram.png" alt="QR Instagram"><p>Más casos reales de ventas e IA</p><span class="pill">Instagram</span></div>
+  </div>
+</div>
+</section>
+
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  var STAGES=['Inicio','1 Encontrar','2 Llegar','3 Ordenar','4 Escalar','La persona'];
+  document.querySelectorAll('.reveal .slides>section').forEach(function(s,i,all){
+    if(i===0||i===all.length-1) return;
+    var st=parseInt(s.dataset.stage||'0');
+    var host=s.querySelector('.sl')||s.firstElementChild;
+    var bar=document.createElement('div');bar.className='footer-bar';
+    bar.innerHTML='<span>De 0 a un motor de ventas · Makers</span><span class="stages">'+STAGES.map(function(n,k){return '<span class="'+(k===st?'on':'')+'">'+n+'</span>';}).join('')+'</span>';
+    (s.querySelector('.who')?s:host).appendChild(bar);
+    if(s.querySelector('.who')){s.style.position='relative';}
+  });
+  Reveal.initialize({width:1280,height:720,margin:0,controls:true,progress:true,slideNumber:'c/t',hash:true,transition:'slide',plugins:[RevealNotes]});
+</script>
+</body>
+</html>
