@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio 9 — From (visions) to design</title>
+<meta name="claude:search" content="Versión vertical para celular del deck de Studio 9, estudio de diseño de marca, web, redes y dirección creativa. Se desliza hacia abajo pantalla por pantalla, como historias: fundadoras, servicios y proyectos con fotos grandes. Paleta vino, berenjena, celeste y naranja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: el mismo lookbook de Studio 9, pensado para el pulgar.
+IDEA: historias de Instagram: pantallas 9:16 que se deslizan hacia abajo.
+PICTURE: foto arriba, palabras abajo; mosaicos de sus proyectos.
+COLOUR and TYPE: vino, berenjena, celeste, naranja; Gloock, Inter Tight, Crimson Pro; tamaños en cqw para que pantalla y PDF coincidan.
+LAYOUT: cada diapo es un lienzo 9:16 centrado; snap vertical; respeta el notch del iPhone.
+*/
+:root{color-scheme:light;--vino:#5B0C19;--ber:#2B1F2C;--cel:#B8CDCE;--nar:#EE5A24;--hue:#EFEBE6}
+*{box-sizing:border-box;min-width:0;min-height:0}
+html,body{margin:0;background:#141014}
+body{font-family:"Crimson Pro",Georgia,serif;color:var(--ber)}
+.deck{height:100svh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.wrap{height:100svh;scroll-snap-align:start;display:grid;place-items:center}
+.s{width:min(100vw,56.25svh);height:min(100svh,177.78vw);container-type:size;position:relative;overflow:hidden;display:grid}
+.v{background:var(--vino);color:var(--cel)}.b{background:var(--ber);color:#EDE8EE}.c{background:var(--cel)}.h{background:var(--hue)}.w{background:#fff}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.pad{padding:7cqw 8cqw}
+.safe{padding-top:max(7cqw,env(safe-area-inset-top))}
+.st{display:flex;flex-direction:column;justify-content:center;gap:3.2cqw}
+.wm{font-family:Gloock,serif;line-height:1;white-space:nowrap}
+.wm u{text-decoration-thickness:.045em;text-underline-offset:.14em}
+h1,h2,h3{font-family:"Inter Tight",Helvetica,Arial,sans-serif;font-weight:400;margin:0;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:12cqw;line-height:1}
+h2{font-size:8.6cqw;line-height:1.05}
+h3{font-size:5cqw;line-height:1.1;letter-spacing:-.01em}
+em{font-style:italic;font-weight:300}
+p{margin:0;font-size:4.6cqw;line-height:1.4}
+.k{font:500 3.4cqw "Inter Tight",sans-serif;opacity:.75}
+.or{color:var(--nar)}
+.q{font-style:italic;font-size:8cqw;line-height:1.15;text-wrap:balance}
+.q small{display:block;font:500 3.4cqw "Inter Tight",sans-serif;font-style:normal;margin-top:3cqw;opacity:.75}
+.tags{display:flex;flex-wrap:wrap;gap:1.6cqw}
+.tags span{font:500 3.3cqw "Inter Tight",sans-serif;border:1px solid currentColor;border-radius:99px;padding:1cqw 3cqw}
+.g{display:grid;gap:1.8cqw}
+.c2{grid-template-columns:1fr 1fr}
+.cap{font:500 3.6cqw "Inter Tight",sans-serif;margin-top:1.6cqw}
+.cap span{display:block;font:400 3.2cqw "Crimson Pro",serif;opacity:.75}
+.hint{position:absolute;bottom:max(4cqw,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:500 3cqw "Inter Tight",sans-serif;opacity:.7;z-index:2}
+@media print{
+ @page{size:540px 960px;margin:0}
+ html,body{background:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .deck{height:auto;overflow:visible}
+ .wrap{height:auto;display:block;break-after:page}
+ .s{width:540px;height:960px}
+ .hint{display:none}
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<!-- 1 Portada -->
+<div class="wrap"><section class="s v" style="grid-template-rows:42% 58%">
+  <div class="pad safe st">
+    <div class="wm or" style="font-size:16cqw">STUDIO <u>9</u></div>
+    <h2 style="color:#fff">From <em>(visions)</em> to <em>design</em></h2>
+  </div>
+  <img src="img/reel_duo_full.jpg" alt="Nati y Ale en el sofá del estudio" style="object-position:50% 38%">
+  <div class="hint" style="color:#fff">Desliza ↓</div>
+</section></div>
+
+<!-- 2 Hola -->
+<div class="wrap"><section class="s c" style="grid-template-rows:62% 38%">
+  <img src="img/reel_duo.jpg" alt="Nati y Ale sonriendo" style="object-position:50% 80%">
+  <div class="pad st"><div class="k">Quiénes somos</div><h1>Hola, somos <em>Nati</em> y <em>Ale.</em></h1></div>
+</section></div>
+
+<!-- 3 Hermanas -->
+<div class="wrap"><section class="s h" style="grid-template-rows:44% 56%">
+  <div class="pad safe st">
+    <div class="k">Nuestra historia</div>
+    <h2>Hermanas. <em>Nueve años</em> de diferencia. Una misma pasión.</h2>
+    <p>Ale estudió diseño gráfico en España y diseñó diez años por su cuenta. Nati creció viéndola. Hoy son socias.</p>
+  </div>
+  <div class="g c2" style="padding:0 1.8cqw 1.8cqw">
+    <img src="img/reel_trabajo.jpg" alt="Nati y Ale trabajando juntas">
+    <img src="img/reel_moodboard.jpg" alt="Armando un moodboard">
+  </div>
+</section></div>
+
+<!-- 4 Meta -->
+<div class="wrap"><section class="s c" style="grid-template-rows:58% 42%">
+  <img src="img/reel_ipad.jpg" alt="Bocetando en un iPad">
+  <div class="pad st"><div class="q">"Es haber llegado a una meta que desde chiquita siempre quise."<small>Nati</small></div></div>
+</section></div>
+
+<!-- 5 Familia -->
+<div class="wrap"><section class="s v" style="grid-template-rows:50% 50%">
+  <div class="pad safe st">
+    <div class="k">Somos cuatro hermanos</div>
+    <div class="q" style="color:#fff">"La familia lo era todo, y era algo que te iba a durar para siempre."<small>Lo que siempre decía nuestro papá</small></div>
+    <p class="or">Por eso creamos un estudio hecho para perdurar.</p>
+  </div>
+  <img src="img/reel_laptop.jpg" alt="Nati y Ale revisando un diseño" style="object-position:50% 60%">
+</section></div>
+
+<!-- 6 Propósito -->
+<div class="wrap"><section class="s h" style="grid-template-rows:26% 74%;padding:1.8cqw;gap:1.8cqw">
+  <div class="pad st" style="background:var(--ber);color:#fff"><h2>Cada decisión visual <em>tiene un propósito.</em></h2></div>
+  <div class="g c2" style="grid-template-rows:1fr 1fr 1fr">
+    <img src="img/colores.jpg" alt="Paleta de color">
+    <img src="img/r2.jpg" alt="Moodboard de cafetería" style="grid-row:span 2">
+    <img src="img/papeleria.jpg" alt="Papelería en relieve">
+    <img src="img/mercato.jpg" alt="Posavasos de Mercato 101">
+    <img src="img/erre_pack.jpg" alt="Identidad de erre">
+  </div>
+</section></div>
+
+<!-- 7 Servicios -->
+<div class="wrap"><section class="s w pad safe" style="grid-template-rows:auto 1fr;gap:5cqw">
+  <h1>Lo que <em>hacemos.</em></h1>
+  <div class="g c2" style="grid-template-rows:1fr 1fr;row-gap:4cqw">
+    <div style="display:grid;grid-template-rows:1fr auto"><img src="img/cricacol.jpg" alt="Etiqueta de Cricacol"><div class="cap">Brand Design<span>Naming, identidad, packaging</span></div></div>
+    <div style="display:grid;grid-template-rows:1fr auto"><img src="img/jj.jpg" alt="Web de JJ Edificaciones"><div class="cap">Web Development<span>Diseño web y UX</span></div></div>
+    <div style="display:grid;grid-template-rows:1fr auto"><img src="img/amelia_mail.jpg" alt="Mailing de Amélia Botanique"><div class="cap">Social Media<span>Contenido, plantillas, mailings</span></div></div>
+    <div style="display:grid;grid-template-rows:1fr auto"><img src="img/marea_bill.jpg" alt="Valla de MAREA"><div class="cap">Creative Direction<span>Arte, campañas, espacios</span></div></div>
+  </div>
+</section></div>
+
+<!-- 8 VentIA -->
+<div class="wrap"><section class="s b" style="grid-template-rows:55% 45%">
+  <img src="img/ventia.jpg" alt="Sobre con el logo de VentIA">
+  <div class="pad st">
+    <div class="k">VentIA · Startup de IA</div>
+    <h2>Todo un universo de marca, <em>desde la idea.</em></h2>
+    <div class="tags"><span>Concepto</span><span>Identidad</span><span>Tono</span><span>Web</span></div>
+    <p class="or">Hoy se expande por Latinoamérica.</p>
+  </div>
+</section></div>
+
+<!-- 9 Luum -->
+<div class="wrap"><section class="s h" style="grid-template-rows:60% 40%">
+  <div class="g c2" style="padding:1.8cqw 1.8cqw 0">
+    <img src="img/luum.jpg" alt="Tote bag de Luum">
+    <img src="img/luum_social.jpg" alt="Redes de Luum">
+  </div>
+  <div class="pad st">
+    <div class="k">Luum · Wellness Studio</div>
+    <h2>Luz y conexión. <em>Del nombre a la apertura.</em></h2>
+    <div class="tags"><span>Naming</span><span>Identidad</span><span>Merch</span><span>Redes</span></div>
+  </div>
+</section></div>
+
+<!-- 10 MAREA -->
+<div class="wrap"><section class="s c" style="grid-template-rows:68% 32%">
+  <div class="g c2" style="grid-template-rows:1fr 1fr;padding:1.8cqw 1.8cqw 0">
+    <img src="img/marea_bill.jpg" alt="Valla de MAREA" style="grid-column:span 2">
+    <img src="img/marea.jpg" alt="Logo de MAREA">
+    <img src="img/marea_pack.jpg" alt="Packaging de MAREA">
+  </div>
+  <div class="pad st"><div class="k">MAREA · Swimwear, España</div><h2>Todo cuerpo merece <em>sentirse libre.</em></h2></div>
+</section></div>
+
+<!-- 11 Nonna -->
+<div class="wrap"><section class="s b" style="grid-template-rows:38% 30% 32%">
+  <img src="img/nonna.jpg" alt="Letrero de Nonna Nostra">
+  <img src="img/nonna2.jpg" alt="Carta de Nonna Nostra">
+  <div class="pad st"><div class="k">Nonna Nostra · Restaurante italiano</div><h2>La tradición de la nonna, <em>con un giro moderno.</em></h2></div>
+</section></div>
+
+<!-- 12 Amélia -->
+<div class="wrap"><section class="s h" style="grid-template-rows:48% 22% 30%;padding:1.8cqw;gap:1.8cqw">
+  <img src="img/amelia.jpg" alt="Sobre y flores de Amélia Botanique">
+  <div class="g c2"><img src="img/papeleria.jpg" alt="Papelería de Amélia Botanique"><img src="img/amelia_mail.jpg" alt="Mailing de Amélia Botanique"></div>
+  <div class="pad st" style="background:var(--vino);color:#fff"><div class="k">Amélia Botanique · Arte floral</div><h2>Arte y naturaleza, <em>también después de la compra.</em></h2></div>
+</section></div>
+
+<!-- 13 Más marcas -->
+<div class="wrap"><section class="s v" style="grid-template-rows:34% 66%;padding:1.8cqw;gap:1.8cqw">
+  <div class="pad safe st"><h2 style="color:#fff">Más de 15 marcas <em>confiaron en nosotras.</em></h2><p style="color:var(--cel);font-size:3.8cqw">JJ Edificaciones · Kefirú · Mercato 101 · Vanessa Suárez · erre · Cricacol · Jordann Valdes · Intelección · RB48</p></div>
+  <div class="g c2" style="grid-template-rows:1fr 1fr 1fr">
+    <img src="img/jj.jpg" alt="JJ Edificaciones"><img src="img/kefiru.jpg" alt="Kefirú">
+    <img src="img/vanessa.jpg" alt="Vanessa Suárez"><img src="img/mercato.jpg" alt="Mercato 101">
+    <img src="img/erre.jpg" alt="erre"><img src="img/cricacol.jpg" alt="Cricacol">
+  </div>
+</section></div>
+
+<!-- 14 Cierre -->
+<div class="wrap"><section class="s v" style="grid-template-rows:52% 48%">
+  <div class="pad safe st">
+    <h1 style="color:#fff">¿Empezamos?</h1>
+    <p>Una auditoría de marca, una marca desde cero o llevar la tuya al siguiente nivel. Tú traes la visión.</p>
+    <div class="wm or" style="font-size:14cqw;margin-top:2cqw">STUDIO <u>9</u></div>
+    <div style="font:400 4cqw 'Inter Tight',sans-serif;display:grid;gap:1cqw;color:#fff">
+      <span>studio9.hello@gmail.com</span>
+      <a href="https://www.instagram.com/studio______9/" style="color:var(--cel)">@studio______9</a>
+    </div>
+  </div>
+  <img src="img/reel_duo2.jpg" alt="Nati y Ale conversando" style="object-position:62% 80%">
+</section></div>
+
+</main>
+</body>
+</html>
